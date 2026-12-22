@@ -52,3 +52,11 @@ grep -rn "TODO K1" client/src server --include="*.js*" --exclude-dir=node_module
 - `variables.css`, `store.js`, `app.js` ve `app.jsx` değişecekse önce gruba haber verin.
 - Ortak `Button` ve `Input` bileşenlerini kullanın.
 - SVG ikon: `import { ReactComponent as IconPlus } from '../../assets/icons/icon-plus.svg'`
+- Görseller `client/src/assets/images` içinde, 1x ve 2x WebP. Dekoratif görselleri CSS'te şöyle kullanın:
+
+```css
+background-image: image-set(
+  url('../../assets/images/banana.webp') 1x,
+  url('../../assets/images/banana@2x.webp') 2x
+);
+```
