@@ -37,4 +37,9 @@ const login = async (req, res) => {
   res.json({ accessToken, user: toPublicUser(user) });
 };
 
-module.exports = { register, login };
+const logout = async (req, res) => {
+  await req.session.deleteOne();
+  res.sendStatus(204);
+};
+
+module.exports = { register, login, logout };
