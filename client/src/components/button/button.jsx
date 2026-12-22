@@ -1,9 +1,21 @@
+import { Link } from 'react-router';
 import styles from './button.module.css';
 
 // variant: 'primary' (orange) or 'outline' (white with orange border)
-const Button = ({ variant = 'primary', type = 'button', children, ...props }) => {
+// to: renders a link that looks like a button, for example to={ROUTES.LOGIN}
+const Button = ({ variant = 'primary', type = 'button', to, children, ...props }) => {
+  const className = `${styles.button} ${styles[variant]}`;
+
+  if (to) {
+    return (
+      <Link to={to} className={className} {...props}>
+        {children}
+      </Link>
+    );
+  }
+
   return (
-    <button type={type} className={`${styles.button} ${styles[variant]}`} {...props}>
+    <button type={type} className={className} {...props}>
       {children}
     </button>
   );

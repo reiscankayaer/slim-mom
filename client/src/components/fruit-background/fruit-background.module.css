@@ -1,0 +1,59 @@
+.background {
+  display: none;
+}
+
+@media (min-width: 768px) {
+  .background {
+    position: absolute;
+    top: 0;
+    right: 0;
+    left: 0;
+    z-index: -1;
+    display: block;
+    height: max(100vh, 1024px);
+    overflow: hidden;
+    background-image: image-set(
+        url('../../assets/images/strawberry.webp') 1x,
+        url('../../assets/images/strawberry@2x.webp') 2x
+      ),
+      image-set(
+        url('../../assets/images/banana.webp') 1x,
+        url('../../assets/images/banana@2x.webp') 2x
+      ),
+      url('../../assets/images/bg-shape.svg');
+    background-position: right -55px bottom 221px, right -4px bottom -111px,
+      right -83px bottom -231px;
+    background-size: 362px 374px, 498px 450px, 603px 816px;
+    background-repeat: no-repeat;
+  }
+
+  .background::before {
+    content: '';
+    position: absolute;
+    top: -70px;
+    right: 12px;
+    width: 746px;
+    height: 820px;
+    background-image: image-set(
+      url('../../assets/images/leaves.webp') 1x,
+      url('../../assets/images/leaves@2x.webp') 2x
+    );
+    background-size: 100% 100%;
+    /* The tablet design leaves out the first and the last leaf. */
+    clip-path: inset(0 81px 0 100px);
+  }
+}
+
+@media (min-width: 1280px) {
+  .background {
+    height: max(100vh, 848px);
+    background-position: right 4px bottom 0, right 0 top 0, right 0 bottom 0;
+    background-size: 362px 374px, 498px 450px, auto calc(100% - 32px);
+  }
+
+  .background::before {
+    top: 0;
+    right: 196px;
+    clip-path: none;
+  }
+}
