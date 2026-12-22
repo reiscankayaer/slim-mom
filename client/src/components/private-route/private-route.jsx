@@ -3,7 +3,7 @@ import { Navigate, Outlet } from 'react-router';
 import { ROUTES } from '../../constants/routes';
 import { selectIsLoggedIn, selectIsRefreshing } from '../../redux/auth/selectors';
 
-// Lets the team open private pages before login is ready. Never active in a production build.
+// Lets the team open private pages before the login page (L6) is ready. Never active in a production build.
 const SKIP_AUTH =
   process.env.NODE_ENV === 'development' && process.env.REACT_APP_SKIP_AUTH === 'true';
 

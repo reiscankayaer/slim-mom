@@ -29,7 +29,7 @@ npm test --prefix client
 | Dosya | Değişken | Açıklama |
 | --- | --- | --- |
 | client | `REACT_APP_API_URL` | API adresi |
-| client | `REACT_APP_SKIP_AUTH` | `true` iken özel sayfalar girişsiz açılır, yalnızca `npm start` ile. L4 bitince `false` yapın |
+| client | `REACT_APP_SKIP_AUTH` | `true` iken özel sayfalar girişsiz açılır, yalnızca `npm start` ile. L6 (giriş sayfası) bitince `false` yapın |
 | server | `PORT` | Varsayılan 3001 |
 | server | `DB_URI` | MongoDB bağlantı adresi |
 | server | `JWT_SECRET` | Token imza anahtarı. Üretmek için: `node -e "console.log(require('crypto').randomBytes(32).toString('hex'))"` |
