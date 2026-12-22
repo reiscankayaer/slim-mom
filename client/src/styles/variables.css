@@ -1,0 +1,16 @@
+:root {
+  /* Measured from the design */
+  --color-accent: #fc842d;
+  --color-navy: #264061;
+  --color-panel: #f0f1f3;
+  --color-white: #ffffff;
+
+  /* TODO: confirm in Figma */
+  --color-border: #e0e0e0;
+  --color-text: #212121;
+  --color-text-muted: #9b9faa;
+  --color-error: #d32f2f;
+  --shadow-accent: 0 4px 10px rgba(252, 132, 45, 0.5);
+
+  --font-main: 'Slim Mom Sans', Verdana, Geneva, sans-serif;
+}

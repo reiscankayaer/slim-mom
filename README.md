@@ -1,0 +1,54 @@
+# SlimMom
+
+Günlük kalori hesabı ve yemek günlüğü. React + Redux Toolkit (`client`), Express + MongoDB (`server`).
+
+## Kurulum
+
+Node.js 20.19 veya üstü gerekir.
+
+```bash
+git clone <repo-adresi>
+cd slim-mom
+git checkout dev
+npm install --prefix client
+npm install --prefix server
+cp client/.env.template client/.env
+cp server/.env.template server/.env
+```
+
+`server/.env` içindeki `DB_URI` alanına MongoDB adresini yazın. `.env` dosyaları repoya gönderilmez.
+
+```bash
+npm start --prefix client     # http://localhost:3000
+npm run dev --prefix server   # http://localhost:3001
+npm test --prefix client
+```
+
+## Ortam değişkenleri
+
+| Dosya | Değişken | Açıklama |
+| --- | --- | --- |
+| client | `REACT_APP_API_URL` | API adresi |
+| client | `REACT_APP_SKIP_AUTH` | `true` iken özel sayfalar girişsiz açılır, yalnızca `npm start` ile. L4 bitince `false` yapın |
+| server | `PORT` | Varsayılan 3001 |
+| server | `DB_URI` | MongoDB bağlantı adresi |
+| server | `CLIENT_URL` | CORS izni verilen frontend adresi |
+
+## Nerede çalışacağım?
+
+Her bileşen ve route dosyasında Trello kart kodu yazar. Kendi kartınızı bulmak için:
+
+```bash
+grep -rn "TODO K1" client/src server --include="*.js*" --exclude-dir=node_modules
+```
+
+## Kurallar
+
+- Dal: `dev` üzerinden `feature/k1-modal`. PR hedefi `dev`, bir kart bir PR.
+- Dosya adı küçük harf ve tire (`daily-calories-form.jsx`), bileşen adı PascalCase.
+- Değişken camelCase, sabit UPPER_SNAKE_CASE.
+- Renkler yalnızca `client/src/styles/variables.css` içinden kullanılır.
+- `console.log` bırakılmaz.
+- `variables.css`, `store.js`, `app.js` ve `app.jsx` değişecekse önce gruba haber verin.
+- Ortak `Button` ve `Input` bileşenlerini kullanın.
+- SVG ikon: `import { ReactComponent as IconPlus } from '../../assets/icons/icon-plus.svg'`

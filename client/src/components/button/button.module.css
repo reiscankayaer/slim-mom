@@ -1,0 +1,25 @@
+.button {
+  min-width: 180px;
+  padding: 13px 25px;
+  border: 2px solid var(--color-accent);
+  border-radius: 30px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+}
+
+.button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.primary {
+  background-color: var(--color-accent);
+  color: var(--color-white);
+  box-shadow: var(--shadow-accent);
+}
+
+.outline {
+  background-color: var(--color-white);
+  color: var(--color-accent);
+}
