@@ -16,7 +16,7 @@ cp client/.env.template client/.env
 cp server/.env.template server/.env
 ```
 
-`server/.env` içindeki `DB_URI` alanına MongoDB adresini yazın. `.env` dosyaları repoya gönderilmez.
+`server/.env` içindeki `DB_URI` alanına MongoDB adresini, `JWT_SECRET` alanına kendi ürettiğiniz anahtarı yazın. `.env` dosyaları repoya gönderilmez.
 
 ```bash
 npm start --prefix client     # http://localhost:3000
@@ -32,6 +32,7 @@ npm test --prefix client
 | client | `REACT_APP_SKIP_AUTH` | `true` iken özel sayfalar girişsiz açılır, yalnızca `npm start` ile. L4 bitince `false` yapın |
 | server | `PORT` | Varsayılan 3001 |
 | server | `DB_URI` | MongoDB bağlantı adresi |
+| server | `JWT_SECRET` | Token imza anahtarı. Üretmek için: `node -e "console.log(require('crypto').randomBytes(32).toString('hex'))"` |
 | server | `CLIENT_URL` | CORS izni verilen frontend adresi |
 
 ## Nerede çalışacağım?
