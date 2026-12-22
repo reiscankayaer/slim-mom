@@ -1,4 +1,4 @@
-/* TODO: confirm the font name in Figma, then add woff2 files from assets/fonts as a second src. */
+/* The design uses Verdana. It is a licensed system font, so it is loaded from the device and not shipped here. */
 @font-face {
   font-family: 'Slim Mom Sans';
   src: local('Verdana');
