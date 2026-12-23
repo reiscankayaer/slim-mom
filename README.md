@@ -51,7 +51,8 @@ grep -rn "TODO K1" client/src server --include="*.js*" --exclude-dir=node_module
 - Renkler yalnızca `client/src/styles/variables.css` içinden kullanılır.
 - `console.log` bırakılmaz.
 - `variables.css`, `store.js`, `app.js` ve `app.jsx` değişecekse önce gruba haber verin.
-- Ortak `Button` ve `Input` bileşenlerini kullanın.
+- Ortak `Button` ve `Input` bileşenlerini kullanın. `Button` bir sayfaya gidecekse `to` verin: `<Button to={ROUTES.LOGIN}>`.
+- Muz, çilek ve yapraklı arka plan hazır: sayfaya `<FruitBackground />` koyun.
 - SVG ikon: `import { ReactComponent as IconPlus } from '../../assets/icons/icon-plus.svg'`
 - Görseller `client/src/assets/images` içinde, 1x ve 2x WebP. Dekoratif görselleri CSS'te şöyle kullanın:
 

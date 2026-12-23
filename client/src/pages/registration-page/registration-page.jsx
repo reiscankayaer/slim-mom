@@ -1,10 +1,11 @@
+import FruitBackground from '../../components/fruit-background/fruit-background';
 import RegistrationForm from '../../components/registration-form/registration-form';
 import styles from './registration-page.module.css';
 
 const RegistrationPage = () => {
   return (
     <main className={styles.page}>
-      <h1>Register</h1>
+      <FruitBackground />
       <RegistrationForm />
     </main>
   );

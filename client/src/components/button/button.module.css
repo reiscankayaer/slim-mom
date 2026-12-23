@@ -1,10 +1,12 @@
 .button {
   min-width: 180px;
-  padding: 13px 25px;
+  padding: 10px 25px;
   border: 2px solid var(--color-accent);
   border-radius: 30px;
   font-weight: 700;
   letter-spacing: 0.04em;
+  line-height: 20px;
+  text-align: center;
   cursor: pointer;
 }
 

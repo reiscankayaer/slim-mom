@@ -1,0 +1,47 @@
+.title {
+  color: var(--color-accent);
+  font-size: 14px;
+  letter-spacing: 0.04em;
+  text-align: center;
+  text-transform: uppercase;
+}
+
+.notice {
+  margin-top: 16px;
+  text-align: center;
+}
+
+.fields {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  margin-top: 34px;
+}
+
+.error {
+  color: var(--color-error);
+}
+
+.actions {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+  margin-top: 60px;
+}
+
+@media (min-width: 768px) {
+  .title,
+  .notice {
+    text-align: left;
+  }
+
+  .fields {
+    width: 240px;
+  }
+
+  .actions {
+    flex-direction: row;
+    gap: 32px;
+  }
+}
