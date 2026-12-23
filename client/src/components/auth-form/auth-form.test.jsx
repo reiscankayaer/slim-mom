@@ -20,10 +20,10 @@ const fill = (label, value) =>
 const submit = name => fireEvent.click(screen.getByRole('button', { name }));
 
 beforeEach(() => localStorage.clear());
-afterEach(() => jest.restoreAllMocks());
+afterEach(() => vi.restoreAllMocks());
 
 test('shows an error for every empty field and sends nothing', async () => {
-  const post = jest.spyOn(api, 'post');
+  const post = vi.spyOn(api, 'post');
   renderAt('/registration');
   await screen.findByRole('heading', { name: 'Register' });
   submit('Register');
@@ -36,7 +36,7 @@ test('shows an error for every empty field and sends nothing', async () => {
 });
 
 test('opens the login page with the email filled in after registration', async () => {
-  const post = jest.spyOn(api, 'post').mockResolvedValue({ data: { user: {} } });
+  const post = vi.spyOn(api, 'post').mockResolvedValue({ data: { user: {} } });
   renderAt('/registration');
   await screen.findByRole('heading', { name: 'Register' });
   fill('Name *', ' Ada ');
@@ -55,7 +55,7 @@ test('opens the login page with the email filled in after registration', async (
 
 test('shows the server message when the login is refused', async () => {
   const message = 'Email or password is wrong';
-  jest.spyOn(api, 'post').mockRejectedValue({ response: { status: 401, data: { message } } });
+  vi.spyOn(api, 'post').mockRejectedValue({ response: { status: 401, data: { message } } });
   renderAt('/login');
   await screen.findByRole('heading', { name: 'Log in' });
   fill('Email *', 'ada@example.com');
@@ -68,7 +68,7 @@ test('shows the server message when the login is refused', async () => {
 
 test('leaves the login page after a login', async () => {
   const data = { accessToken: 'token', user: { name: 'Ada', email: 'ada@example.com' } };
-  jest.spyOn(api, 'post').mockResolvedValue({ data });
+  vi.spyOn(api, 'post').mockResolvedValue({ data });
   renderAt('/login');
   await screen.findByRole('heading', { name: 'Log in' });
   fill('Email *', 'ada@example.com');

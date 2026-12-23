@@ -1,6 +1,6 @@
 # SlimMom
 
-Günlük kalori hesabı ve yemek günlüğü. React + Redux Toolkit (`client`), Express + MongoDB (`server`).
+Günlük kalori hesabı ve yemek günlüğü. React + Redux Toolkit + Vite (`client`), Express + MongoDB (`server`).
 
 ## Kurulum
 
@@ -22,14 +22,15 @@ cp server/.env.template server/.env
 npm start --prefix client     # http://localhost:3000
 npm run dev --prefix server   # http://localhost:3001
 npm test --prefix client
+npm run lint --prefix client
 ```
 
 ## Ortam değişkenleri
 
 | Dosya | Değişken | Açıklama |
 | --- | --- | --- |
-| client | `REACT_APP_API_URL` | API adresi |
-| client | `REACT_APP_SKIP_AUTH` | `true` iken özel sayfalar girişsiz açılır, yalnızca `npm start` ile. L6 (giriş sayfası) bitince `false` yapın |
+| client | `VITE_API_URL` | API adresi |
+| client | `VITE_SKIP_AUTH` | `true` iken özel sayfalar girişsiz açılır, yalnızca `npm start` ile. Sunucunuz çalışıyorsa `false` yapıp giriş sayfasından girin |
 | server | `PORT` | Varsayılan 3001 |
 | server | `DB_URI` | MongoDB bağlantı adresi |
 | server | `JWT_SECRET` | Token imza anahtarı. Üretmek için: `node -e "console.log(require('crypto').randomBytes(32).toString('hex'))"` |
@@ -53,7 +54,9 @@ grep -rn "TODO K1" client/src server --include="*.js*" --exclude-dir=node_module
 - `variables.css`, `store.js`, `app.js` ve `app.jsx` değişecekse önce gruba haber verin.
 - Ortak `Button` ve `Input` bileşenlerini kullanın. `Button` bir sayfaya gidecekse `to` verin: `<Button to={ROUTES.LOGIN}>`.
 - Muz, çilek ve yapraklı arka plan hazır: sayfaya `<FruitBackground />` koyun.
-- SVG ikon: `import { ReactComponent as IconPlus } from '../../assets/icons/icon-plus.svg'`
+- SVG ikon: `import IconPlus from '../../assets/icons/icon-plus.svg?react'`
+- JSX içeren dosyanın uzantısı `.jsx` olmalı, testler de `.test.jsx`.
+- Ortam değişkenleri `VITE_` ile başlar, kodda `import.meta.env.VITE_API_URL` diye okunur.
 - Görseller `client/src/assets/images` içinde, 1x ve 2x WebP. Dekoratif görselleri CSS'te şöyle kullanın:
 
 ```css
