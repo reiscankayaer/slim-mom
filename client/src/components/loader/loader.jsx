@@ -1,12 +1,9 @@
 import styles from './loader.module.css';
 
-// TODO G1
-const Loader = () => {
-  return (
-    <div className={styles.wrapper}>
-      Loader (G1)
-    </div>
-  );
-};
+const Loader = () => (
+  <div className={styles.wrapper} role="status" aria-label="Loading">
+    <span className={styles.spinner} aria-hidden="true" />
+  </div>
+);
 
 export default Loader;
