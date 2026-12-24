@@ -1,3 +1,9 @@
-.wrapper {
-  display: block;
+.logo {
+  flex-shrink: 0;
+}
+
+@media (min-width: 1280px) {
+  .logo {
+    margin-bottom: 4px;
+  }
 }
