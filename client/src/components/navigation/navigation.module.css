@@ -1,3 +1,93 @@
-.wrapper {
-  display: block;
+.navigation {
+  margin-left: auto;
+}
+
+.list {
+  display: flex;
+  gap: 14px;
+}
+
+.link {
+  color: var(--color-text-muted);
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.link:hover,
+.active {
+  color: var(--color-text);
+}
+
+@media (min-width: 768px) {
+  .list {
+    gap: 24px;
+  }
+}
+
+@media (max-width: 1279.98px) {
+  .menu {
+    display: none;
+    position: absolute;
+    top: 100%;
+    right: 0;
+    left: 0;
+    z-index: 1;
+    height: 100vh;
+    margin: 0;
+    padding-top: 60px;
+    background-color: var(--color-navy);
+  }
+
+  .menu.open {
+    display: block;
+  }
+
+  .menu .list {
+    flex-direction: column;
+    align-items: center;
+    gap: 24px;
+  }
+
+  .menu .link {
+    font-size: 18px;
+  }
+
+  .menu .link:hover,
+  .menu .active {
+    color: var(--color-white);
+  }
+
+  /* The page behind the open menu does not scroll. */
+  :global(body):has(.open) {
+    overflow: hidden;
+  }
+}
+
+@media (min-width: 768px) and (max-width: 1279.98px) {
+  .menu {
+    padding-top: 98px;
+  }
+
+  .menu .link {
+    font-size: 24px;
+  }
+}
+
+@media (min-width: 1280px) {
+  .navigation {
+    display: flex;
+    align-items: center;
+    height: 32px;
+    margin-left: 18px;
+    padding-left: 18px;
+    border-left: 2px solid var(--color-border);
+  }
+}
+
+/* On mobile the open menu covers the bar with the user name, so the keyboard must skip it too. */
+@media (max-width: 767.98px) {
+  .menu.open + * {
+    visibility: hidden;
+  }
 }

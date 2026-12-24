@@ -1,3 +1,56 @@
+/* On mobile this is a grey bar below the header. */
 .wrapper {
-  display: block;
+  position: absolute;
+  top: 100%;
+  right: 0;
+  left: 0;
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  height: 40px;
+  padding: 0 20px;
+  background-color: var(--color-panel);
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+
+.name {
+  overflow: hidden;
+  max-width: 200px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.exit {
+  height: 32px;
+  margin-left: 14px;
+  padding: 0 0 0 14px;
+  border: none;
+  border-left: 2px solid var(--color-border);
+  background-color: transparent;
+  color: var(--color-text-muted);
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+}
+
+.exit:hover {
+  color: var(--color-text);
+}
+
+@media (min-width: 768px) {
+  .wrapper {
+    position: static;
+    height: auto;
+    margin-left: auto;
+    padding: 0;
+    background-color: transparent;
+  }
+}
+
+@media (min-width: 1280px) {
+  .exit {
+    margin-left: 18px;
+    padding-left: 18px;
+  }
 }
