@@ -1,4 +1,9 @@
-import { createSlice, isPending, isFulfilled, isRejected } from '@reduxjs/toolkit';
+import {
+  createSlice,
+  isPending,
+  isFulfilled,
+  isRejected,
+} from '@reduxjs/toolkit';
 
 const initialState = { pendingRequests: [] };
 
@@ -6,7 +11,7 @@ const loaderSlice = createSlice({
   name: 'loader',
   initialState,
   reducers: {},
-  extraReducers: builder => {
+  extraReducers: (builder) => {
     builder
       .addMatcher(isPending, (state, action) => {
         const { requestId } = action.meta;
@@ -15,10 +20,10 @@ const loaderSlice = createSlice({
         }
       })
       .addMatcher(
-        action => isFulfilled(action) || isRejected(action),
+        (action) => isFulfilled(action) || isRejected(action),
         (state, action) => {
           state.pendingRequests = state.pendingRequests.filter(
-            requestId => requestId !== action.meta.requestId
+            (requestId) => requestId !== action.meta.requestId
           );
         }
       );

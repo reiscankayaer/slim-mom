@@ -4,7 +4,7 @@ import { loaderReducer } from './slice';
 import { selectIsLoading } from './selectors';
 
 const request = createAsyncThunk('test/request', async () => null);
-const loading = loader => selectIsLoading({ loader });
+const loading = (loader) => selectIsLoading({ loader });
 
 describe('loader reducer', () => {
   it('starts idle', () => {

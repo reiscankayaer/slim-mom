@@ -1,1 +1,2 @@
-export const selectIsLoading = state => state.loader.pendingRequests.length > 0;
+export const selectIsLoading = (state) =>
+  state.loader.pendingRequests.length > 0;
