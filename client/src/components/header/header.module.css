@@ -1,3 +1,54 @@
-.wrapper {
-  display: block;
+.header {
+  position: relative;
+  z-index: 1;
+}
+
+.container {
+  display: flex;
+  align-items: center;
+  height: 80px;
+  padding: 0 20px;
+  border-bottom: 2px solid var(--color-border);
+}
+
+.toggle {
+  order: 1;
+  margin-left: auto;
+  padding: 0;
+  border: none;
+  background-color: transparent;
+  color: var(--color-text);
+  cursor: pointer;
+}
+
+/* Room for the grey bar with the user name, which lies below the header. */
+@media (max-width: 767.98px) {
+  .withUser {
+    margin-bottom: 40px;
+  }
+}
+
+@media (min-width: 768px) {
+  .container {
+    padding: 0 32px;
+  }
+
+  .toggle {
+    margin-left: 48px;
+  }
+}
+
+@media (min-width: 1280px) {
+  .container {
+    align-items: flex-end;
+    max-width: 1280px;
+    height: 154px;
+    margin: 0 auto;
+    padding: 0 16px;
+    border-bottom: none;
+  }
+
+  .toggle {
+    display: none;
+  }
 }

@@ -20,7 +20,6 @@ const fill = (label, value) =>
 const submit = name => fireEvent.click(screen.getByRole('button', { name }));
 
 beforeEach(() => localStorage.clear());
-afterEach(() => vi.restoreAllMocks());
 
 test('shows an error for every empty field and sends nothing', async () => {
   const post = vi.spyOn(api, 'post');
