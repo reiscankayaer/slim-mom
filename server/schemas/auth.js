@@ -14,4 +14,8 @@ const loginSchema = Joi.object({
   password: Joi.string().required(),
 });
 
-module.exports = { registerSchema, loginSchema };
+const refreshSchema = Joi.object({
+  refreshToken: Joi.string().required(),
+});
+
+module.exports = { registerSchema, loginSchema, refreshSchema };

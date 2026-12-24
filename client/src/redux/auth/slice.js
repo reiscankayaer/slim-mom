@@ -4,8 +4,8 @@ import { logIn, register } from './operations';
 export const initialState = {
   user: null,
   accessToken: null,
+  refreshToken: null,
   isLoggedIn: false,
-  isRefreshing: false,
   error: null,
 };
 
@@ -15,12 +15,16 @@ const authSlice = createSlice({
   reducers: {
     // The whole store is cleared on this action, see store.js.
     sessionExpired: () => initialState,
+    tokenRefreshed: (state, { payload }) => {
+      state.accessToken = payload;
+    },
   },
   extraReducers: builder => {
     builder
       .addCase(logIn.fulfilled, (state, { payload }) => {
         state.user = payload.user;
         state.accessToken = payload.accessToken;
+        state.refreshToken = payload.refreshToken;
         state.isLoggedIn = true;
       })
       .addMatcher(isAnyOf(register.pending, logIn.pending), state => {
@@ -32,5 +36,5 @@ const authSlice = createSlice({
   },
 });
 
-export const { sessionExpired } = authSlice.actions;
+export const { sessionExpired, tokenRefreshed } = authSlice.actions;
 export const authReducer = authSlice.reducer;

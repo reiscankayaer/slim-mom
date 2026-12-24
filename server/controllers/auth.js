@@ -1,6 +1,7 @@
+const crypto = require('node:crypto');
 const bcrypt = require('bcryptjs');
 const jwt = require('jsonwebtoken');
-const { PASSWORD_SALT_ROUNDS, SESSION_LIFETIME_SECONDS } = require('../helpers/constants');
+const { ACCESS_TOKEN_LIFETIME_SECONDS, PASSWORD_SALT_ROUNDS } = require('../helpers/constants');
 const HttpError = require('../helpers/http-error');
 const Session = require('../models/session');
 const User = require('../models/user');
@@ -8,6 +9,14 @@ const User = require('../models/user');
 const MONGO_DUPLICATE_KEY = 11000;
 
 const toPublicUser = ({ id, name, email }) => ({ id, name, email });
+
+const hashToken = token => crypto.createHash('sha256').update(token).digest('hex');
+
+const createAccessToken = session =>
+  jwt.sign({ sessionId: session.id }, process.env.JWT_SECRET, {
+    subject: String(session.userId),
+    expiresIn: ACCESS_TOKEN_LIFETIME_SECONDS,
+  });
 
 const register = async (req, res) => {
   const { name, email, password } = req.body;
@@ -29,12 +38,18 @@ const login = async (req, res) => {
   // Same message for both cases, so it does not reveal which one is wrong.
   if (!isPasswordCorrect) throw new HttpError(401, 'Email or password is wrong');
 
-  const session = await Session.create({ userId: user.id });
-  const accessToken = jwt.sign({ sessionId: session.id }, process.env.JWT_SECRET, {
-    subject: user.id,
-    expiresIn: SESSION_LIFETIME_SECONDS,
+  const refreshToken = crypto.randomBytes(32).toString('hex');
+  const session = await Session.create({
+    userId: user.id,
+    refreshTokenHash: hashToken(refreshToken),
   });
-  res.json({ accessToken, user: toPublicUser(user) });
+  res.json({ accessToken: createAccessToken(session), refreshToken, user: toPublicUser(user) });
+};
+
+const refresh = async (req, res) => {
+  const session = await Session.findOne({ refreshTokenHash: hashToken(req.body.refreshToken) });
+  if (!session) throw new HttpError(401, 'Not authorized');
+  res.json({ accessToken: createAccessToken(session) });
 };
 
 const logout = async (req, res) => {
@@ -42,4 +57,4 @@ const logout = async (req, res) => {
   res.sendStatus(204);
 };
 
-module.exports = { register, login, logout };
+module.exports = { register, login, refresh, logout };

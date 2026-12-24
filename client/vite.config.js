@@ -2,8 +2,9 @@ import react from '@vitejs/plugin-react';
 import svgr from 'vite-plugin-svgr';
 import { defineConfig } from 'vitest/config';
 
-// TODO L9: set base to '/slim-mom/' for GitHub Pages
-export default defineConfig({
+export default defineConfig(({ command, isPreview }) => ({
+  // GitHub Pages serves the site from https://<user>.github.io/slim-mom/.
+  base: command === 'build' || isPreview ? '/slim-mom/' : '/',
   plugins: [react(), svgr()],
   // The server only accepts requests from this address, see CLIENT_URL in server/.env.
   server: { port: 3000, strictPort: true },
@@ -13,4 +14,4 @@ export default defineConfig({
     restoreMocks: true,
     setupFiles: './src/setup-tests.js',
   },
-});
+}));

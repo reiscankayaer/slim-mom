@@ -5,7 +5,11 @@ import { createStore } from '../../redux/store';
 import { api } from '../../services/api';
 import App from '../app/app';
 
-const SESSION = { user: { name: 'Ada', email: 'ada@example.com' }, accessToken: 'token' };
+const SESSION = {
+  user: { name: 'Ada', email: 'ada@example.com' },
+  accessToken: 'token',
+  refreshToken: 'refresh',
+};
 
 const renderAt = path =>
   render(
