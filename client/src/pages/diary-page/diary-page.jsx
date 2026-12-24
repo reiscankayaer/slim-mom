@@ -7,11 +7,14 @@ import styles from './diary-page.module.css';
 const DiaryPage = () => {
   return (
     <main className={styles.page}>
-      <h1>Diary</h1>
-      <DiaryDateCalendar />
-      <DiaryAddProductForm />
-      <DiaryProductsList />
-      <RightSideBar />
+      <section className={styles.content} aria-label="Food diary">
+        <DiaryDateCalendar />
+        <DiaryAddProductForm />
+        <DiaryProductsList />
+      </section>
+      <div className={styles.sidebar}>
+        <RightSideBar />
+      </div>
     </main>
   );
 };
