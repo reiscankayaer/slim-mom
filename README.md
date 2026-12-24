@@ -25,6 +25,8 @@ npm test --prefix client
 npm run lint --prefix client
 ```
 
+API belgeleri: http://localhost:3001/api-docs. Yeni bir endpoint yazınca `server/docs/swagger.json` dosyasına ekleyin.
+
 ## Ortam değişkenleri
 
 | Dosya | Değişken | Açıklama |
