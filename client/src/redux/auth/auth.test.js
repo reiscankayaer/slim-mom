@@ -2,6 +2,7 @@ import { api } from '../../services/api';
 import { createStore } from '../store';
 import { logIn, logOut, register } from './operations';
 import { selectAuthError, selectIsLoggedIn, selectUser } from './selectors';
+import { sessionExpired } from './slice';
 
 const user = { id: '1', name: 'Nic', email: 'nic@example.com' };
 const credentials = { email: user.email, password: 'password1' };
@@ -19,7 +20,7 @@ const answerWith = (status, data) => {
 };
 
 const logInAs = async (store, accessToken) => {
-  answerWith(200, { user, accessToken });
+  answerWith(200, { user, accessToken, refreshToken: 'refresh-1' });
   await store.dispatch(logIn(credentials));
 };
 
@@ -69,7 +70,7 @@ test('logs out even if the request fails', async () => {
   expect(api.defaults.headers.common.Authorization).toBeUndefined();
 });
 
-test('ends the session when the server rejects the current token', async () => {
+test('ends the session when the server refuses to refresh it', async () => {
   const store = createStore();
   await logInAs(store, 'token-1');
   answerWith(401, { message: 'Not authorized' });
@@ -90,4 +91,55 @@ test('ignores a late answer to an old token', async () => {
 test('ignores broken saved data', () => {
   localStorage.setItem('slim-mom-session', '{broken');
   expect(selectIsLoggedIn(createStore().getState())).toBe(false);
+});
+
+// Accepts only token-2, which it gives in exchange for the refresh token.
+const answerAfterRefresh = refreshStatus => {
+  api.defaults.adapter = async config => {
+    requests.push(config);
+    const isRefresh = config.url === '/auth/refresh';
+    const isAllowed = config.headers.Authorization === 'Bearer token-2';
+    const status = isRefresh ? refreshStatus : isAllowed ? 200 : 401;
+    const data = isRefresh ? { accessToken: 'token-2' } : { url: config.url, sent: config.data };
+    const response = status && { status, data, config, headers: {} };
+    if (status === 200) return response;
+    throw Object.assign(new Error(`Status ${status}`), { config, response });
+  };
+};
+
+test('refreshes an expired token once and repeats the failed requests', async () => {
+  const store = createStore();
+  await logInAs(store, 'token-1');
+  requests = [];
+  answerAfterRefresh(200);
+
+  const [products, diary] = await Promise.all([
+    api.get('/products'),
+    api.post('/diary', { grams: 100 }),
+  ]);
+  expect(products.data.url).toBe('/products');
+  expect(JSON.parse(diary.data.sent)).toEqual({ grams: 100 });
+  const refreshes = requests.filter(({ url }) => url === '/auth/refresh');
+  expect(refreshes).toHaveLength(1);
+  expect(JSON.parse(refreshes[0].data)).toEqual({ refreshToken: 'refresh-1' });
+  expect(JSON.parse(localStorage.getItem('slim-mom-session')).accessToken).toBe('token-2');
+});
+
+test('keeps the session when the refresh request gets no answer', async () => {
+  const store = createStore();
+  await logInAs(store, 'token-1');
+  answerAfterRefresh(undefined);
+  await expect(api.get('/products')).rejects.toThrow('Status 401');
+  expect(selectIsLoggedIn(store.getState())).toBe(true);
+});
+
+test('stays logged out when the user leaves during a refresh', async () => {
+  const store = createStore();
+  await logInAs(store, 'token-1');
+  answerAfterRefresh(200);
+  const request = api.get('/products');
+  store.dispatch(sessionExpired());
+  await expect(request).rejects.toThrow('Status 401');
+  expect(selectIsLoggedIn(store.getState())).toBe(false);
+  expect(localStorage).toHaveLength(0);
 });

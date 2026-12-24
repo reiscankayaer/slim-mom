@@ -35,5 +35,3 @@ export const logOut = createAsyncThunk('auth/logOut', async (_, { rejectWithValu
     return rejectWithValue(getErrorMessage(error));
   }
 });
-
-// TODO L8: refreshUser

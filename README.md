@@ -65,3 +65,10 @@ background-image: image-set(
   url('../../assets/images/banana@2x.webp') 2x
 );
 ```
+
+## Yayına alma
+
+1. Backend'i Render'a koyun (kök klasör `server`, başlatma komutu `npm start`). Ortam değişkenleri: `DB_URI`, `JWT_SECRET` ve `CLIENT_URL=https://reiscankayaer.github.io`.
+2. GitHub'da **Settings > Pages > Source** için **GitHub Actions** seçin.
+3. **Settings > Secrets and variables > Actions > Variables** altına `VITE_API_URL` ekleyin: `https://<render-adresi>/api`.
+4. `dev` dalını `main`'e birleştirin. Site `https://reiscankayaer.github.io/slim-mom/` adresinde yayına girer.
