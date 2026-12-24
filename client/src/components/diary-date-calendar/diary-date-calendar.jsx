@@ -58,6 +58,7 @@ const DiaryDateCalendar = () => {
           if (nextDate) dispatch(setDate(toDateKey(nextDate)));
         }}
         dateFormat="dd.MM.yyyy"
+        calendarStartDay={1}
         customInput={<CalendarButton />}
         calendarClassName={styles.calendar}
         popperClassName={styles.popper}

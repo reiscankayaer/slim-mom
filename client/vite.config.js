@@ -11,6 +11,8 @@ export default defineConfig(({ command, isPreview }) => ({
   test: {
     environment: 'jsdom',
     globals: true,
+    // Bundles the calendar library once. Loading its many files makes the page tests time out.
+    deps: { optimizer: { client: { enabled: true, include: ['react-datepicker'] } } },
     restoreMocks: true,
     setupFiles: './src/setup-tests.js',
   },
