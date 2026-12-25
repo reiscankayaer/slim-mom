@@ -10,6 +10,46 @@
     }
   ],
   "paths": {
+    "/calories": {
+      "post": {
+        "tags": [
+          "Calories"
+        ],
+        "summary": "Calculate the daily calorie rate, no login needed",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/DailyRateRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Daily rate and the food categories to avoid",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DailyRateResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid data",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/auth/register": {
       "post": {
         "tags": [
@@ -198,6 +238,73 @@
       }
     },
     "schemas": {
+      "DailyRateRequest": {
+        "type": "object",
+        "required": [
+          "height",
+          "age",
+          "currentWeight",
+          "desiredWeight",
+          "bloodType"
+        ],
+        "properties": {
+          "height": {
+            "type": "number",
+            "minimum": 100,
+            "maximum": 250,
+            "example": 170,
+            "description": "cm"
+          },
+          "age": {
+            "type": "integer",
+            "minimum": 18,
+            "maximum": 100,
+            "example": 30
+          },
+          "currentWeight": {
+            "type": "number",
+            "minimum": 20,
+            "maximum": 500,
+            "example": 70,
+            "description": "kg"
+          },
+          "desiredWeight": {
+            "type": "number",
+            "minimum": 20,
+            "maximum": 500,
+            "example": 60,
+            "description": "kg"
+          },
+          "bloodType": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 4,
+            "example": 1
+          }
+        }
+      },
+      "DailyRateResponse": {
+        "type": "object",
+        "properties": {
+          "dailyRate": {
+            "type": "number",
+            "description": "kcal",
+            "example": 1351.5
+          },
+          "notAllowedProducts": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "example": [
+              "cereals",
+              "dairy",
+              "eggs",
+              "flour"
+            ]
+          }
+        }
+      },
       "RegisterRequest": {
         "type": "object",
         "required": [
