@@ -1,3 +1,54 @@
-.wrapper {
-  display: block;
+.backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  overflow-y: auto;
+}
+
+/* A separate layer, so the opacity does not affect the white box. */
+.backdrop::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background-color: var(--color-text);
+  opacity: 0.12;
+  pointer-events: none;
+}
+
+.dialog {
+  position: relative;
+  width: 100%;
+  min-height: 100%;
+  margin: auto;
+  padding: 72px 20px 40px;
+  background-color: var(--color-white);
+}
+
+.dialog:focus {
+  outline: none;
+}
+
+.close {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  padding: 4px;
+  border: none;
+  background-color: transparent;
+  color: var(--color-text);
+  cursor: pointer;
+}
+
+@media (min-width: 768px) {
+  .backdrop {
+    padding: 32px;
+  }
+
+  .dialog {
+    width: 672px;
+    min-height: 0;
+    padding: 64px 80px 80px;
+  }
 }
