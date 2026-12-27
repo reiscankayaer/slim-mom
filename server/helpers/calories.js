@@ -4,9 +4,15 @@ const Product = require('../models/product');
 // Without it, a few products would put all vegetables on the list.
 const MIN_NOT_ALLOWED_SHARE = 0.25;
 
-const calculateDailyRate = ({ height, age, currentWeight, desiredWeight }) => {
+const GENDER_OFFSET = { female: -161, male: 5 };
+
+const calculateDailyRate = ({ gender, height, age, currentWeight, desiredWeight }) => {
   const rate =
-    10 * currentWeight + 6.25 * height - 5 * age - 161 - 10 * (currentWeight - desiredWeight);
+    10 * currentWeight +
+    6.25 * height -
+    5 * age +
+    GENDER_OFFSET[gender] -
+    10 * (currentWeight - desiredWeight);
   return Math.round(rate * 10) / 10;
 };
 

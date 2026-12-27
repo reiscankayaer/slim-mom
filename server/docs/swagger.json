@@ -241,6 +241,7 @@
       "DailyRateRequest": {
         "type": "object",
         "required": [
+          "gender",
           "height",
           "age",
           "currentWeight",
@@ -248,6 +249,14 @@
           "bloodType"
         ],
         "properties": {
+          "gender": {
+            "type": "string",
+            "enum": [
+              "female",
+              "male"
+            ],
+            "example": "female"
+          },
           "height": {
             "type": "number",
             "minimum": 100,
