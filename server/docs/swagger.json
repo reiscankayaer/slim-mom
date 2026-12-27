@@ -362,7 +362,7 @@
         }
       }
     },
-    "/diary/{entryId}": {
+    "/diary/{idOrDate}": {
       "delete": {
         "tags": [
           "Diary"
@@ -375,13 +375,14 @@
         "summary": "Delete an owned diary entry",
         "parameters": [
           {
-            "name": "entryId",
+            "name": "idOrDate",
             "in": "path",
             "required": true,
             "schema": {
               "type": "string",
               "pattern": "^[a-fA-F0-9]{24}$"
-            }
+            },
+            "description": "Diary entry ID"
           }
         ],
         "responses": {
@@ -410,6 +411,72 @@
           },
           "404": {
             "description": "Diary entry not found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Server error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      },
+      "get": {
+        "tags": [
+          "Diary"
+        ],
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "summary": "Get consumed products and total calories for a day",
+        "parameters": [
+          {
+            "name": "idOrDate",
+            "in": "path",
+            "required": true,
+            "description": "Selected date (YYYY-MM-DD)",
+            "schema": {
+              "type": "string",
+              "format": "date"
+            },
+            "example": "2026-12-26"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Diary day, including empty days",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DiaryDayResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid date",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Not authorized",
             "content": {
               "application/json": {
                 "schema": {
@@ -641,6 +708,31 @@
           "calories": {
             "type": "number",
             "minimum": 0
+          }
+        }
+      },
+      "DiaryDayResponse": {
+        "type": "object",
+        "required": [
+          "date",
+          "entries",
+          "totalCalories"
+        ],
+        "properties": {
+          "date": {
+            "type": "string",
+            "format": "date"
+          },
+          "entries": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/DiaryEntry"
+            }
+          },
+          "totalCalories": {
+            "type": "number",
+            "minimum": 0,
+            "example": 70.5
           }
         }
       }
