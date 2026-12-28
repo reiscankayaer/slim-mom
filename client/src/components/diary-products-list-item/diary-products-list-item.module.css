@@ -1,3 +1,101 @@
 .wrapper {
-  display: block;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 49px 58px 24px;
+  gap: 8px;
+  align-items: start;
+  min-height: 44px;
+  color: var(--color-text);
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 16px;
+  letter-spacing: 0.04em;
+}
+
+.name,
+.number {
+  min-width: 0;
+  padding-bottom: 7px;
+  border-bottom: 1px solid var(--color-border);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.number {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.remove {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 32px;
+  border: 0;
+  padding: 0;
+  background: transparent;
+  color: var(--color-muted, #9b9faa);
+  cursor: pointer;
+}
+
+.remove svg {
+  width: 20px;
+  height: 20px;
+}
+
+.remove:disabled {
+  opacity: 0.5;
+  cursor: wait;
+}
+
+.remove:hover:not(:disabled),
+.remove:focus-visible {
+  color: var(--color-accent);
+}
+
+@media (max-width: 767.98px) {
+  .number {
+    font-size: 12px;
+    letter-spacing: 0;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+}
+
+@media (min-width: 768px) {
+  .wrapper {
+    grid-template-columns: 240px 106px 106px 32px;
+    gap: 24px;
+    min-height: 52px;
+  }
+
+  .name,
+  .number {
+    padding-bottom: 20px;
+  }
+
+  .remove {
+    width: 32px;
+    height: 38px;
+  }
+}
+
+@media (min-width: 1280px) {
+  .wrapper {
+    grid-template-columns: 240px 154px 138px 48px;
+    gap: 0;
+  }
+
+  .number:nth-child(2) {
+    margin-left: 48px;
+  }
+
+  .number:nth-child(3) {
+    margin-left: 32px;
+  }
+
+  .remove {
+    margin-left: 20px;
+  }
 }
