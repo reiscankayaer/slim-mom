@@ -50,6 +50,94 @@
         }
       }
     },
+    "/calories/private": {
+      "post": {
+        "tags": [
+          "Calories"
+        ],
+        "summary": "Calculate the daily calorie rate and save it to the user",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/DailyRateRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Saved daily rate and the food categories to avoid",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DailyRateResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid data",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Token is missing, wrong or expired",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      },
+      "get": {
+        "tags": [
+          "Calories"
+        ],
+        "summary": "Get the saved daily calorie rate",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "dailyRate is null when nothing is saved yet",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SavedDailyRateResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Token is missing, wrong or expired",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/auth/register": {
       "post": {
         "tags": [
@@ -609,6 +697,29 @@
             "type": "number",
             "description": "kcal",
             "example": 1351.5
+          },
+          "notAllowedProducts": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "example": [
+              "cereals",
+              "dairy",
+              "eggs",
+              "flour"
+            ]
+          }
+        }
+      },
+      "SavedDailyRateResponse": {
+        "type": "object",
+        "properties": {
+          "dailyRate": {
+            "type": "number",
+            "description": "kcal",
+            "example": 1351.5,
+            "nullable": true
           },
           "notAllowedProducts": {
             "type": "array",
