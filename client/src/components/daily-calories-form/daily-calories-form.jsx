@@ -1,11 +1,28 @@
-import styles from './daily-calories-form.module.css';
+import { useState } from 'react';
+import { useDispatch } from 'react-redux';
+import { getDailyRate } from '../../redux/calories/operations';
+import CalorieForm from '../calorie-form/calorie-form';
+import DailyCalorieIntake from '../daily-calorie-intake/daily-calorie-intake';
+import Modal from '../modal/modal';
 
-// TODO K5
 const DailyCaloriesForm = () => {
+  const dispatch = useDispatch();
+  const [isResultOpen, setIsResultOpen] = useState(false);
+
+  const handleSubmit = async formData => {
+    await dispatch(getDailyRate(formData)).unwrap();
+    setIsResultOpen(true);
+  };
+
   return (
-    <form className={styles.wrapper}>
-      DailyCaloriesForm (K5)
-    </form>
+    <>
+      <CalorieForm onSubmit={handleSubmit} />
+      {isResultOpen && (
+        <Modal label="Your daily calorie intake" onClose={() => setIsResultOpen(false)}>
+          <DailyCalorieIntake />
+        </Modal>
+      )}
+    </>
   );
 };
 
