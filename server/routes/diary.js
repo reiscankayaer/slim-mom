@@ -1,8 +1,11 @@
 const express = require('express');
-const notImplemented = require('../controllers/not-implemented');
 const authenticate = require('../middlewares/authenticate');
 const validateBody = require('../middlewares/validate-body');
-const { addDiaryEntry, deleteDiaryEntry } = require('../controllers/diary');
+const {
+  addDiaryEntry,
+  deleteDiaryEntry,
+  getDiaryDay,
+} = require('../controllers/diary');
 const { addDiaryEntrySchema } = require('../schemas/diary');
 
 const router = express.Router();
@@ -14,6 +17,6 @@ router.post(
   addDiaryEntry
 );
 router.delete('/:entryId', authenticate, deleteDiaryEntry);
-router.get('/:date', authenticate, notImplemented); // TODO G5
+router.get('/:date', authenticate, getDiaryDay);
 
 module.exports = router;

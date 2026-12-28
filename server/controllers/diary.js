@@ -1,7 +1,7 @@
 const HttpError = require('../helpers/http-error');
 const Product = require('../models/product');
 const DiaryEntry = require('../models/diary-entry');
-const { objectIdSchema } = require('../schemas/diary');
+const { objectIdSchema, dateSchema } = require('../schemas/diary');
 
 const addDiaryEntry = async (req, res) => {
   const { productId, date, weight } = req.body;
@@ -45,4 +45,21 @@ const deleteDiaryEntry = async (req, res) => {
   res.status(204).end();
 };
 
-module.exports = { addDiaryEntry, deleteDiaryEntry };
+const getDiaryDay = async (req, res) => {
+  const { error, value: date } = dateSchema.validate(req.params.date);
+  if (error) throw new HttpError(400, 'Invalid date');
+
+  const entries = await DiaryEntry.find({ userId: req.user.id, date })
+    .select('_id productId date title weight calories')
+    .sort({ createdAt: 1, _id: 1 })
+    .lean();
+
+  const totalCalories = entries.reduce(
+    (total, entry) => total + entry.calories,
+    0
+  );
+
+  res.json({ date, entries, totalCalories });
+};
+
+module.exports = { addDiaryEntry, deleteDiaryEntry, getDiaryDay };

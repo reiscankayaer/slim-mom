@@ -21,4 +21,4 @@ const addDiaryEntrySchema = Joi.object({
   weight: Joi.number().strict().min(0.01).max(100000).required(),
 });
 
-module.exports = { addDiaryEntrySchema, objectIdSchema };
+module.exports = { addDiaryEntrySchema, objectIdSchema, dateSchema };
