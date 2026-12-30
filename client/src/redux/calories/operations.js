@@ -18,3 +18,19 @@ export const getDailyRate = createRateRequest('calories/getDailyRate', '/calorie
 
 // For logged in users. The server also saves the result to the account.
 export const saveDailyRate = createRateRequest('calories/saveDailyRate', '/calories/private');
+
+// Loads the last saved result, for example after a page reload.
+export const getSavedDailyRate = createAsyncThunk(
+  'calories/getSavedDailyRate',
+  async (_, { rejectWithValue }) => {
+    try {
+      const { data } = await api.get('/calories/private');
+      return data;
+    } catch (error) {
+      return rejectWithValue(
+        error.response?.data?.message ?? 'Could not load your daily rate. Please try again.'
+      );
+    }
+  },
+  { condition: (_, { getState }) => getState().calories.dailyRate === null }
+);
