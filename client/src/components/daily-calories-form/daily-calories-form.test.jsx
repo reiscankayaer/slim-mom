@@ -1,5 +1,6 @@
 import { fireEvent, render, screen } from '@testing-library/react';
 import { Provider } from 'react-redux';
+import { MemoryRouter } from 'react-router';
 import { selectDailyRate, selectNotAllowedProducts } from '../../redux/calories/selectors';
 import { createStore } from '../../redux/store';
 import { api } from '../../services/api';
@@ -9,7 +10,9 @@ const renderForm = () => {
   const store = createStore();
   render(
     <Provider store={store}>
-      <DailyCaloriesForm />
+      <MemoryRouter>
+        <DailyCaloriesForm />
+      </MemoryRouter>
     </Provider>
   );
   return store;
@@ -68,6 +71,10 @@ test('calculates the daily rate and opens the result', async () => {
   submit();
 
   expect(await screen.findByRole('dialog', { name: 'Your daily calorie intake' })).toBeTruthy();
+  expect(screen.getByText('1352')).toBeTruthy();
+  expect(screen.getByRole('listitem').textContent).toBe('flour');
+  const link = screen.getByRole('link', { name: 'Start losing weight' });
+  expect(link.getAttribute('href')).toBe('/registration');
   expect(post).toHaveBeenCalledWith('/calories', {
     gender: 'female',
     height: 170,
