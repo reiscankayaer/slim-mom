@@ -1,3 +1,81 @@
 .wrapper {
-  display: block;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+  padding: 40px 20px;
+  letter-spacing: 0.04em;
+  line-height: 20px;
+}
+
+.title {
+  font-size: 14px;
+}
+
+.error {
+  margin-top: 12px;
+  color: var(--color-error);
+}
+
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin: 20px 0 0;
+  color: var(--color-text-muted);
+}
+
+.row {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.value {
+  margin: 0;
+}
+
+.product::first-letter {
+  text-transform: uppercase;
+}
+
+@media (min-width: 768px) {
+  .wrapper {
+    flex-direction: row;
+    gap: 96px;
+    padding: 80px 32px;
+  }
+
+  .section {
+    width: 274px;
+  }
+
+  .list {
+    margin-top: 34px;
+  }
+}
+
+@media (min-width: 1280px) {
+  .wrapper {
+    flex-direction: column;
+    gap: 60px;
+    padding: 285px 16px 60px 111px;
+  }
+
+  /* The same leaves as on the main page. The clip hides the ones that are not in this design. */
+  .wrapper::before {
+    content: '';
+    position: absolute;
+    top: 55px;
+    right: min(0px, 660px - 50vw);
+    left: 18px;
+    height: 820px;
+    background: image-set(
+        url('../../assets/images/leaves.webp') 1x,
+        url('../../assets/images/leaves@2x.webp') 2x
+      )
+      left top / 746px 820px no-repeat;
+    clip-path: inset(0 0 160px 100px);
+    pointer-events: none;
+  }
 }

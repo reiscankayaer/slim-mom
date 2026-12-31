@@ -93,6 +93,8 @@
   }
 
   .sidebar {
+    /* The grey panel starts at the top of the page, behind the header. */
+    margin-top: -154px;
     box-shadow: 50vw 0 0 50vw var(--color-panel);
     clip-path: inset(0 -100vw 0 0);
   }

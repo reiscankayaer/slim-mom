@@ -4,16 +4,9 @@ import DatePicker from 'react-datepicker';
 import 'react-datepicker/dist/react-datepicker.css';
 import { setDate } from '../../redux/diary/slice';
 import { selectDiaryDate } from '../../redux/diary/selectors';
+import { formatDateKey, toDateKey } from '../../helpers/date';
 import calendarIcon from '../../assets/icons/icon-calendar.svg';
 import styles from './diary-date-calendar.module.css';
-
-const toDateKey = (date) => {
-  const year = date.getFullYear();
-  const month = String(date.getMonth() + 1).padStart(2, '0');
-  const day = String(date.getDate()).padStart(2, '0');
-
-  return `${year}-${month}-${day}`;
-};
 
 const CalendarButton = forwardRef(function CalendarButton(
   { onClick, onKeyDown, onFocus, onBlur, value, id },
@@ -49,7 +42,7 @@ const DiaryDateCalendar = () => {
   return (
     <div className={styles.wrapper}>
       <h1 className={styles.title}>
-        <time dateTime={dateKey}>{dateKey.split('-').reverse().join('.')}</time>
+        <time dateTime={dateKey}>{formatDateKey(dateKey)}</time>
       </h1>
 
       <DatePicker
