@@ -1,15 +1,39 @@
 .page {
-  padding: 32px 20px;
+  display: grid;
+}
+
+.content {
+  min-width: 0;
+  padding: 32px 20px 60px;
+}
+
+.sidebar {
+  min-width: 0;
+  background-color: var(--color-panel);
 }
 
 @media (min-width: 768px) {
-  .page {
-    padding: 100px 32px;
+  .content {
+    padding: 100px 32px 60px;
   }
 }
 
+/* Same columns as the diary page. */
 @media (min-width: 1280px) {
   .page {
-    padding: 150px 16px;
+    grid-template-columns: 60% 40%;
+    max-width: 1280px;
+    min-height: calc(100vh - 154px);
+    margin: 0 auto;
+  }
+
+  .content {
+    padding: 120px 16px 60px;
+  }
+
+  /* Carries the grey colour to the edge of a wide screen. */
+  .sidebar {
+    box-shadow: 50vw 0 0 50vw var(--color-panel);
+    clip-path: inset(0 -100vw 0 0);
   }
 }

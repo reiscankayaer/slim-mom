@@ -1,5 +1,5 @@
-import { createSlice } from '@reduxjs/toolkit';
-import { getDailyRate } from './operations';
+import { createSlice, isFulfilled, isPending, isRejected } from '@reduxjs/toolkit';
+import { getDailyRate, saveDailyRate } from './operations';
 
 const initialState = {
   dailyRate: null,
@@ -13,14 +13,14 @@ const caloriesSlice = createSlice({
   reducers: {},
   extraReducers: builder => {
     builder
-      .addCase(getDailyRate.pending, state => {
+      .addMatcher(isPending(getDailyRate, saveDailyRate), state => {
         state.error = null;
       })
-      .addCase(getDailyRate.fulfilled, (state, { payload }) => {
+      .addMatcher(isFulfilled(getDailyRate, saveDailyRate), (state, { payload }) => {
         state.dailyRate = payload.dailyRate;
         state.notAllowedProducts = payload.notAllowedProducts;
       })
-      .addCase(getDailyRate.rejected, (state, { payload }) => {
+      .addMatcher(isRejected(getDailyRate, saveDailyRate), (state, { payload }) => {
         state.error = payload;
       });
   },

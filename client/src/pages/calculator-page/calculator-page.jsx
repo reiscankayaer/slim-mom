@@ -5,9 +5,12 @@ import styles from './calculator-page.module.css';
 const CalculatorPage = () => {
   return (
     <main className={styles.page}>
-      <h1>Calculate your daily calorie intake right now</h1>
-      <CalculatorCalorieForm />
-      <RightSideBar />
+      <div className={styles.content}>
+        <CalculatorCalorieForm />
+      </div>
+      <div className={styles.sidebar}>
+        <RightSideBar />
+      </div>
     </main>
   );
 };
